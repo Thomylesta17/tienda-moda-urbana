@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moda Urbana — Ropa y Calzado</title>
+  <meta name="description" content="Tienda de ropa y calzado. Encontrá las últimas tendencias en indumentaria femenina, masculina y calzado de calidad.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .hero__left {
+      background: var(--charcoal);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 4rem 5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__left::before {
+      content: '';
+      position: absolute; top: -40%; right: -20%;
+      width: 500px; height: 500px;
+      background: var(--clay);
+      opacity: 0.07;
+      border-radius: 50%;
+    }
+    .hero__eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--clay-light);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      animation: fadeInUp 0.7s ease both;
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 5.5vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.7s 0.1s ease both;
+    }
+    .hero__title em { font-style: italic; color: var(--clay-light); }
+    .hero__desc {
+      font-size: 0.95rem;
+      color: var(--gray-light);
+      line-height: 1.8;
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.7s 0.2s ease both;
+    }
+    .hero__ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeInUp 0.7s 0.3s ease both;
+    }
+    .hero__stat {
+      margin-top: 4rem;
+      display: flex; gap: 2.5rem;
+      animation: fadeInUp 0.7s 0.4s ease both;
+    }
+    .hero__stat-item { }
+    .hero__stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero__stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .hero__right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      animation: zoomIn 1.2s ease both;
+    }
+    .hero__right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(42,37,33,0.2), transparent);
+    }
+    .hero__tag {
+      position: absolute; bottom: 2.5rem; right: 2.5rem; z-index: 1;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(8px);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-lg);
+      animation: fadeInUp 0.7s 0.5s ease both;
+    }
+    .hero__tag-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.2rem;
+    }
+    .hero__tag-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .hero__tag-price {
+      font-size: 0.85rem;
+      color: var(--clay);
+      font-weight: 500;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(1.08); }
+      to { transform: scale(1); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--clay);
+      padding: 0.7rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track span {
+      display: inline-block;
+      padding: 0 2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+    }
+    .marquee-dot {
+      color: rgba(255,255,255,0.4) !important;
+      padding: 0 0.5rem !important;
+      letter-spacing: 0 !important;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── CATEGORÍAS ── */
+    .cats { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .cats__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+    .cat-card {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      aspect-ratio: 3/4;
+    }
+    .cat-card:first-child { grid-row: span 2; aspect-ratio: unset; }
+    .cat-card img {
+      width: 100%; height: 100%;
+      transition: transform 0.5s ease;
+    }
+    .cat-card:hover img { transform: scale(1.06); }
+    .cat-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(42,37,33,0.7) 0%, transparent 50%);
+    }
+    .cat-card__info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      z-index: 1; padding: 1.5rem;
+    }
+    .cat-card__label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.3rem;
+    }
+    .cat-card__name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .cat-card__link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clay-light);
+      border-bottom: 1px solid var(--clay-light);
+      padding-bottom: 1px;
+    }
+
+    /* ── DESTACADOS ── */
+    .destacados { padding: 4rem 2rem 5rem; background: var(--white); }
+    .destacados__inner { max-width: 1200px; margin: 0 auto; }
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ── BANNER PROMO ── */
+    .banner-promo {
+      background: var(--charcoal);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner-promo::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(176,125,90,0.2) 0%, transparent 70%);
+    }
+    .banner-promo__inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .banner-promo__eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--clay-light);
+      margin-bottom: 1rem;
+    }
+    .banner-promo__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .banner-promo__title em { font-style: italic; color: var(--clay-light); }
+    .banner-promo__desc {
+      color: var(--gray-light);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    /* ── NOVEDADES ── */
+    .novedades { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+    /* ── BENEFICIOS ── */
+    .beneficios {
+      background: var(--sand-dark);
+      padding: 4rem 2rem;
+    }
+    .beneficios__inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .beneficio {
+      text-align: center; padding: 1.5rem;
+    }
+    .beneficio__icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .beneficio__title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .beneficio__desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero__right { height: 400px; }
+      .hero__left { padding: 3.5rem 2rem; }
+      .cats__grid { grid-template-columns: 1fr 1fr; }
+      .cat-card:first-child { grid-row: span 1; aspect-ratio: 3/4; }
+      .beneficios__inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .cats__grid { grid-template-columns: 1fr; }
+      .beneficios__inner { grid-template-columns: 1fr; }
+      .hero__stat { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="navbar__brand">
+    <span class="navbar__brand-name">Moda Urbana</span>
+    <span class="navbar__brand-sub">Buenos Aires</span>
+  </a>
+  <ul class="navbar__nav" id="navbar-nav">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <div class="navbar__actions">
+    <button class="navbar__cart-btn" id="cart-btn" title="Ver carrito">
+      🛍️
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART PANEL -->
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-panel__header">
+    <h3>Tu carrito</h3>
+    <button class="cart-close" id="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-panel__footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total">$ 0</span>
+    </div>
+    <button class="btn btn-clay btn-full" onclick="mostrarToast('🚧 Módulo de pago en desarrollo')">
+      Finalizar compra
+    </button>
+    <button class="btn btn-outline btn-full" style="margin-top:0.6rem" onclick="cerrarCarrito()">
+      Seguir comprando
+    </button>
+  </div>
+</aside>
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__left">
+    <p class="hero__eyebrow">Temporada 2026 · Nueva Colección</p>
+    <h1 class="hero__title">Estilo que <em>habla</em> por vos</h1>
+    <p class="hero__desc">Ropa y calzado cuidadosamente seleccionados. Calidad premium, precios justos. Porque vestirse bien no tiene que costar una fortuna.</p>
+    <div class="hero__ctas">
+      <a href="catalogo.html" class="btn btn-clay">Ver catálogo</a>
+      <a href="nosotros.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4)">Nuestra historia</a>
+    </div>
+    <div class="hero__stat">
+      <div class="hero__stat-item">
+        <div class="hero__stat-num">+500</div>
+        <div class="hero__stat-label">Productos</div>
+      </div>
+      <div class="hero__stat-item">
+        <div class="hero__stat-num">+2K</div>
+        <div class="hero__stat-label">Clientes</div>
+      </div>
+      <div class="hero__stat-item">
+        <div class="hero__stat-num">5★</div>
+        <div class="hero__stat-label">Valoración</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__right">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80" alt="Colección 2026">
+    <div class="hero__tag">
+      <div class="hero__tag-label">Destacado</div>
+      <div class="hero__tag-title">Blazer Oversize Crudo</div>
+      <div class="hero__tag-price">$ 42.000</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Envíos a todo el país</span><span class="marquee-dot">·</span>
+    <span>Nuevos ingresos cada semana</span><span class="marquee-dot">·</span>
+    <span>Cambios y devoluciones sin costo</span><span class="marquee-dot">·</span>
+    <span>Cuotas sin interés</span><span class="marquee-dot">·</span>
+    <span>Consultas por WhatsApp</span><span class="marquee-dot">·</span>
+    <span>Envíos a todo el país</span><span class="marquee-dot">·</span>
+    <span>Nuevos ingresos cada semana</span><span class="marquee-dot">·</span>
+    <span>Cambios y devoluciones sin costo</span><span class="marquee-dot">·</span>
+    <span>Cuotas sin interés</span><span class="marquee-dot">·</span>
+    <span>Consultas por WhatsApp</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- CATEGORÍAS -->
+<section class="cats">
+  <div class="section-header fade-in">
+    <span class="section-header__label">Explorá por categoría</span>
+    <h2 class="section-header__title">Encuentra tu <em>estilo</em></h2>
+  </div>
+  <div class="cats__grid">
+    <div class="cat-card fade-in" onclick="window.location='catalogo.html?cat=ropa&sub=femenino'">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80" alt="Mujer" loading="lazy">
+      <div class="cat-card__info">
+        <div class="cat-card__label">Colección</div>
+        <div class="cat-card__name">Mujer</div>
+        <span class="cat-card__link">Ver todo →</span>
+      </div>
+    </div>
+    <div class="cat-card fade-in fade-in-delay-1" onclick="window.location='catalogo.html?cat=ropa&sub=masculino'">
+      <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=600&q=80" alt="Hombre" loading="lazy">
+      <div class="cat-card__info">
+        <div class="cat-card__label">Colección</div>
+        <div class="cat-card__name">Hombre</div>
+        <span class="cat-card__link">Ver todo →</span>
+      </div>
+    </div>
+    <div class="cat-card fade-in fade-in-delay-2" onclick="window.location='catalogo.html?cat=calzado'">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Calzado" loading="lazy">
+      <div class="cat-card__info">
+        <div class="cat-card__label">Calzado</div>
+        <div class="cat-card__name">Zapatillas</div>
+        <span class="cat-card__link">Ver todo →</span>
+      </div>
+    </div>
+    <div class="cat-card fade-in fade-in-delay-3" onclick="window.location='catalogo.html?cat=calzado&sub=femenino'">
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80" alt="Calzado Femenino" loading="lazy">
+      <div class="cat-card__info">
+        <div class="cat-card__label">Calzado</div>
+        <div class="cat-card__name">Sandalias & Botas</div>
+        <span class="cat-card__link">Ver todo →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTACADOS -->
+<section class="destacados">
+  <div class="destacados__inner">
+    <div class="section-header fade-in">
+      <span class="section-header__label">Lo más vendido</span>
+      <h2 class="section-header__title">Productos <em>destacados</em></h2>
+      <p class="section-header__desc">Lo que más eligen nuestros clientes. Calidad comprobada.</p>
+    </div>
+    <div class="productos-grid" id="grid-destacados"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="catalogo.html" class="btn btn-outline">Ver catálogo completo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER PROMO -->
+<section class="banner-promo">
+  <div class="banner-promo__inner">
+    <p class="banner-promo__eyebrow">Ofertas de temporada</p>
+    <h2 class="banner-promo__title">Hasta <em>30% off</em> en selección especial</h2>
+    <p class="banner-promo__desc">Productos seleccionados con descuentos reales. Sin vueltas, sin letra chica. Mientras dure el stock.</p>
+    <a href="catalogo.html?badge=sale" class="btn btn-clay">Ver ofertas</a>
+  </div>
+</section>
+
+<!-- NOVEDADES -->
+<section>
+  <div class="novedades">
+    <div class="section-header fade-in">
+      <span class="section-header__label">Recién llegados</span>
+      <h2 class="section-header__title">Últimas <em>novedades</em></h2>
+    </div>
+    <div class="productos-grid" id="grid-novedades"></div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="beneficios">
+  <div class="beneficios__inner">
+    <div class="beneficio fade-in">
+      <span class="beneficio__icon">🚚</span>
+      <div class="beneficio__title">Envíos a todo el país</div>
+      <div class="beneficio__desc">Despachamos por correo y mensajería privada. Seguimiento en tiempo real.</div>
+    </div>
+    <div class="beneficio fade-in fade-in-delay-1">
+      <span class="beneficio__icon">🔄</span>
+      <div class="beneficio__title">Cambios sin costo</div>
+      <div class="beneficio__desc">30 días para cambiar talla, color o producto. Sin preguntas.</div>
+    </div>
+    <div class="beneficio fade-in fade-in-delay-2">
+      <span class="beneficio__icon">💳</span>
+      <div class="beneficio__title">Cuotas sin interés</div>
+      <div class="beneficio__desc">Hasta 6 cuotas sin interés con tarjetas seleccionadas.</div>
+    </div>
+    <div class="beneficio fade-in fade-in-delay-3">
+      <span class="beneficio__icon">💬</span>
+      <div class="beneficio__title">Atención por WhatsApp</div>
+      <div class="beneficio__desc">Respondemos rápido. Asesoramiento personalizado antes y después de tu compra.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__grid">
+    <div>
+      <span class="footer__brand-name">Moda Urbana</span>
+      <p class="footer__tagline">Buenos Aires · Est. 2018</p>
+      <p class="footer__desc">Tu tienda de ropa y calzado de confianza. Calidad, estilo y atención personalizada en cada compra.</p>
+    </div>
+    <div>
+      <p class="footer__title">Navegación</p>
+      <ul class="footer__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__title">Categorías</p>
+      <ul class="footer__links">
+        <li><a href="catalogo.html?cat=ropa&sub=femenino">Ropa Mujer</a></li>
+        <li><a href="catalogo.html?cat=ropa&sub=masculino">Ropa Hombre</a></li>
+        <li><a href="catalogo.html?cat=calzado">Calzado</a></li>
+        <li><a href="catalogo.html?badge=sale">Ofertas</a></li>
+        <li><a href="catalogo.html?badge=new">Novedades</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__title">Contacto</p>
+      <div class="footer__socials">
+        <a href="https://instagram.com" target="_blank" class="footer__social-btn" title="Instagram">📷</a>
+        <a href="https://facebook.com" target="_blank" class="footer__social-btn" title="Facebook">👍</a>
+        <a href="https://wa.me/5493521443030" target="_blank" class="footer__social-btn" title="WhatsApp">💬</a>
+      </div>
+      <div class="footer__contact-item">
+        <span>📍</span>
+        <span>Deán Funes, Córdoba, Argentina</span>
+      </div>
+      <div class="footer__contact-item">
+        <span>📱</span>
+        <span>+54 9 3521 443030</span>
+      </div>
+      <div class="footer__contact-item">
+        <span>⏰</span>
+        <span>Lun–Sáb: 9:00 a 20:00</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 - Todos los derechos reservados.</span>
+    <span>Desarrollado por <strong>Byteon Argentina</strong> · Deán Funes, Córdoba, Argentina · +54 9 3521 443030</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Renderizar destacados (los de mayor rating)
+  const destacados = [...productos].sort((a,b) => b.rating - a.rating).slice(0, 4);
+  document.getElementById('grid-destacados').innerHTML = destacados.map(p => renderTarjeta(p)).join('');
+
+  // Renderizar novedades (los nuevos)
+  const novedades = productos.filter(p => p.nuevo);
+  document.getElementById('grid-novedades').innerHTML = novedades.map(p => renderTarjeta(p)).join('');
+</script>
+</body>
+</html>

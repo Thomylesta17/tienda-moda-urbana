@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto — Moda Urbana</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .product-detail {
+      max-width: 1200px; margin: 0 auto;
+      padding: 2rem 2rem 5rem;
+    }
+
+    .product-detail__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* ── GALERÍA ── */
+    .gallery { position: sticky; top: 88px; }
+    .gallery__main {
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--sand-dark);
+      margin-bottom: 0.8rem;
+      position: relative;
+    }
+    .gallery__main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s;
+    }
+    .gallery__badge {
+      position: absolute; top: 1rem; left: 1rem;
+    }
+    .gallery__thumbs {
+      display: flex; gap: 0.6rem;
+    }
+    .gallery__thumb {
+      width: 70px; height: 70px; flex-shrink: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color var(--transition);
+      background: var(--sand-dark);
+    }
+    .gallery__thumb.active { border-color: var(--clay); }
+    .gallery__thumb img { object-fit: cover; width: 100%; height: 100%; }
+
+    /* ── INFO ── */
+    .product-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .product-info__cat {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 500;
+    }
+    .product-info__name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+    .product-info__rating {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.83rem;
+    }
+    .product-info__rating .stars { font-size: 1rem; }
+    .product-info__rating span { color: var(--gray); }
+
+    .product-info__price-wrap {
+      display: flex; align-items: baseline; gap: 1rem;
+    }
+    .product-info__price {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--clay);
+    }
+    .product-info__price-old {
+      font-size: 1rem;
+      color: var(--gray-light);
+      text-decoration: line-through;
+    }
+    .product-info__discount {
+      background: #fff0ee;
+      color: #c0392b;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .divider { height: 1px; background: var(--sand-dark); }
+
+    /* Selector talla */
+    .selector-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .selector-label a {
+      font-size: 0.7rem;
+      color: var(--clay);
+      letter-spacing: 0;
+      text-transform: none;
+      text-decoration: underline;
+    }
+    .tallas-grid {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .talla-btn {
+      min-width: 44px; height: 38px;
+      padding: 0 0.6rem;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: var(--radius);
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--charcoal-soft);
+      background: var(--white);
+      transition: all var(--transition);
+    }
+    .talla-btn:hover { border-color: var(--clay); color: var(--clay); }
+    .talla-btn.selected { border-color: var(--charcoal); background: var(--charcoal); color: var(--white); }
+
+    /* Colores */
+    .colores-grid { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .color-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--charcoal-soft);
+      background: var(--white);
+      transition: all var(--transition);
+    }
+    .color-btn:hover { border-color: var(--clay); }
+    .color-btn.selected { border-color: var(--charcoal); background: var(--charcoal); color: var(--white); }
+
+    /* Cantidad */
+    .qty-wrap { display: flex; align-items: center; gap: 0; border: 1.5px solid var(--sand-dark); border-radius: var(--radius); overflow: hidden; width: fit-content; }
+    .qty-btn {
+      width: 40px; height: 40px;
+      background: var(--sand);
+      color: var(--charcoal);
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .qty-btn:hover { background: var(--sand-dark); }
+    .qty-num {
+      width: 50px; height: 40px;
+      border: none; outline: none;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--white);
+      color: var(--charcoal);
+    }
+
+    .add-to-cart-section {
+      display: flex; gap: 0.8rem; align-items: center;
+    }
+
+    /* Tabs descripción */
+    .tabs {
+      border-bottom: 1px solid var(--sand-dark);
+      display: flex; gap: 0;
+    }
+    .tab-btn {
+      padding: 0.8rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition);
+      margin-bottom: -1px;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--charcoal);
+      border-bottom-color: var(--clay);
+    }
+    .tab-content { display: none; padding: 1.2rem 0; }
+    .tab-content.active { display: block; }
+    .tab-content p { font-size: 0.9rem; color: var(--charcoal-soft); line-height: 1.8; }
+    .details-table { width: 100%; border-collapse: collapse; }
+    .details-table tr { border-bottom: 1px solid var(--sand-dark); }
+    .details-table td { padding: 0.6rem 0; font-size: 0.85rem; }
+    .details-table td:first-child { color: var(--gray); width: 40%; }
+    .details-table td:last-child { font-weight: 500; }
+
+    /* Compartir */
+    .share-wrap {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.78rem; color: var(--gray);
+    }
+    .share-btn {
+      width: 32px; height: 32px;
+      border: 1px solid var(--sand-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      transition: all var(--transition);
+    }
+    .share-btn:hover { background: var(--clay); border-color: var(--clay); }
+
+    /* Relacionados */
+    .related { max-width: 1200px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .product-detail__grid { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery { position: static; }
+    }
+    @media (max-width: 560px) {
+      .add-to-cart-section { flex-direction: column; }
+      .add-to-cart-section .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar__brand">
+    <span class="navbar__brand-name">Moda Urbana</span>
+    <span class="navbar__brand-sub">Buenos Aires</span>
+  </a>
+  <ul class="navbar__nav" id="navbar-nav">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <div class="navbar__actions">
+    <button class="navbar__cart-btn" id="cart-btn">🛍️ <span class="cart-count" id="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-panel__header"><h3>Tu carrito</h3><button class="cart-close" id="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-panel__footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total">$ 0</span></div>
+    <button class="btn btn-clay btn-full" onclick="mostrarToast('🚧 Módulo de pago en desarrollo')">Finalizar compra</button>
+    <button class="btn btn-outline btn-full" style="margin-top:0.6rem" onclick="cerrarCarrito()">Seguir comprando</button>
+  </div>
+</aside>
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<div class="product-detail">
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="index.html">Inicio</a>
+    <span>›</span>
+    <a href="catalogo.html">Catálogo</a>
+    <span>›</span>
+    <span id="bc-name">Producto</span>
+  </nav>
+
+  <div class="product-detail__grid">
+    <!-- GALERÍA -->
+    <div class="gallery">
+      <div class="gallery__main">
+        <img id="main-img" src="" alt="Producto">
+        <div class="gallery__badge" id="badge-wrap"></div>
+      </div>
+      <div class="gallery__thumbs" id="thumbs"></div>
+    </div>
+
+    <!-- INFO -->
+    <div class="product-info">
+      <div>
+        <p class="product-info__cat" id="prod-cat"></p>
+        <h1 class="product-info__name" id="prod-nombre"></h1>
+      </div>
+
+      <div class="product-info__rating">
+        <span class="stars" id="prod-stars"></span>
+        <span id="prod-reviews"></span>
+      </div>
+
+      <div class="product-info__price-wrap">
+        <span class="product-info__price" id="prod-price"></span>
+        <span class="product-info__price-old" id="prod-price-old"></span>
+        <span class="product-info__discount" id="prod-discount" style="display:none"></span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="tallas-section">
+        <div class="selector-label">
+          Talla: <span id="talla-selected" style="color:var(--charcoal);font-weight:600"></span>
+          <a href="#">Guía de tallas</a>
+        </div>
+        <div class="tallas-grid" id="tallas-grid"></div>
+      </div>
+
+      <div id="colores-section">
+        <div class="selector-label">Color: <span id="color-selected" style="color:var(--charcoal);font-weight:600"></span></div>
+        <div class="colores-grid" id="colores-grid"></div>
+      </div>
+
+      <div>
+        <div class="selector-label">Cantidad</div>
+        <div class="qty-wrap">
+          <button class="qty-btn" id="qty-minus">−</button>
+          <input class="qty-num" type="number" id="qty-input" value="1" min="1" max="10">
+          <button class="qty-btn" id="qty-plus">+</button>
+        </div>
+      </div>
+
+      <div class="add-to-cart-section">
+        <button class="btn btn-clay" id="add-cart-btn" style="flex:1">🛍 Agregar al carrito</button>
+        <button class="btn btn-outline" onclick="mostrarToast('💬 Consultando por WhatsApp...');setTimeout(()=>window.open('https://wa.me/5493521443030','_blank'),400)">
+          Consultar
+        </button>
+      </div>
+
+      <div style="background:var(--sand);border-radius:var(--radius-lg);padding:1rem 1.2rem;font-size:0.82rem;color:var(--gray);line-height:1.8;">
+        🚚 Envío a todo el país · 🔄 Cambios gratis · 💳 Cuotas sin interés
+      </div>
+
+      <!-- TABS -->
+      <div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('desc', this)">Descripción</button>
+          <button class="tab-btn" onclick="switchTab('details', this)">Detalles</button>
+          <button class="tab-btn" onclick="switchTab('cuidado', this)">Cuidado</button>
+        </div>
+        <div class="tab-content active" id="tab-desc">
+          <p id="prod-desc"></p>
+        </div>
+        <div class="tab-content" id="tab-details">
+          <table class="details-table" id="details-table"></table>
+        </div>
+        <div class="tab-content" id="tab-cuidado">
+          <p id="prod-cuidado"></p>
+        </div>
+      </div>
+
+      <div class="share-wrap">
+        <span>Compartir:</span>
+        <button class="share-btn" onclick="mostrarToast('🔗 Enlace copiado')">🔗</button>
+        <button class="share-btn" onclick="window.open('https://wa.me/?text='+encodeURIComponent(document.title+' '+location.href))">💬</button>
+        <button class="share-btn" onclick="window.open('https://www.instagram.com/')">📷</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RELACIONADOS -->
+<section class="related">
+  <div class="section-header fade-in">
+    <span class="section-header__label">También te puede gustar</span>
+    <h2 class="section-header__title">Productos <em>relacionados</em></h2>
+  </div>
+  <div class="productos-grid" id="grid-relacionados"></div>
+</section>
+
+<footer>
+  <div class="footer__grid">
+    <div><span class="footer__brand-name">Moda Urbana</span><p class="footer__desc">Tu tienda de ropa y calzado de confianza.</p></div>
+    <div><p class="footer__title">Navegación</p><ul class="footer__links"><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+    <div><p class="footer__title">Redes</p><div class="footer__socials"><a href="https://instagram.com" target="_blank" class="footer__social-btn">📷</a><a href="https://facebook.com" target="_blank" class="footer__social-btn">👍</a><a href="https://wa.me/5493521443030" target="_blank" class="footer__social-btn">💬</a></div></div>
+    <div><p class="footer__title">Contacto</p><div class="footer__contact-item"><span>📍</span><span>Deán Funes, Córdoba</span></div><div class="footer__contact-item"><span>📱</span><span>+54 9 3521 443030</span></div></div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 - Todos los derechos reservados.</span>
+    <span>Desarrollado por <strong>Byteon Argentina</strong> · Deán Funes, Córdoba, Argentina · +54 9 3521 443030</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'));
+  const prod = productos.find(p => p.id === id);
+
+  if (!prod) {
+    document.querySelector('.product-detail').innerHTML = '<div style="text-align:center;padding:5rem;"><h2>Producto no encontrado</h2><a href="catalogo.html" class="btn btn-clay" style="margin-top:1rem;display:inline-flex">Ver catálogo</a></div>';
+  } else {
+    // Meta
+    document.title = prod.nombre + ' — Moda Urbana';
+    document.getElementById('bc-name').textContent = prod.nombre;
+
+    // Galería
+    document.getElementById('main-img').src = prod.imagenes[0];
+    document.getElementById('main-img').alt = prod.nombre;
+
+    if (prod.badge) {
+      const labels = { sale: 'Oferta', new: 'Nuevo' };
+      document.getElementById('badge-wrap').innerHTML = `<span class="product-card__badge ${prod.badge}">${labels[prod.badge]}</span>`;
+    }
+
+    const thumbsEl = document.getElementById('thumbs');
+    prod.imagenes.forEach((img, i) => {
+      const div = document.createElement('div');
+      div.className = 'gallery__thumb' + (i === 0 ? ' active' : '');
+      div.innerHTML = `<img src="${img}" alt="Vista ${i+1}" loading="lazy">`;
+      div.addEventListener('click', () => {
+        document.getElementById('main-img').src = img;
+        thumbsEl.querySelectorAll('.gallery__thumb').forEach(t => t.classList.remove('active'));
+        div.classList.add('active');
+      });
+      thumbsEl.appendChild(div);
+    });
+
+    // Info
+    document.getElementById('prod-cat').textContent = (prod.subcategoria === 'femenino' ? 'Mujer' : prod.subcategoria === 'masculino' ? 'Hombre' : 'Unisex') + ' · ' + (prod.categoria === 'calzado' ? 'Calzado' : 'Ropa');
+    document.getElementById('prod-nombre').textContent = prod.nombre;
+    document.getElementById('prod-stars').textContent = renderStars(prod.rating);
+    document.getElementById('prod-reviews').textContent = `${prod.rating} · ${prod.reviews} valoraciones`;
+    document.getElementById('prod-price').textContent = formatPrecio(prod.precio);
+    if (prod.precioAntes) {
+      document.getElementById('prod-price-old').textContent = formatPrecio(prod.precioAntes);
+      const desc = Math.round((1 - prod.precio/prod.precioAntes)*100);
+      document.getElementById('prod-discount').textContent = `-${desc}%`;
+      document.getElementById('prod-discount').style.display = 'inline-flex';
+    }
+
+    // Tallas
+    let tallaSeleccionada = null;
+    const tallasGrid = document.getElementById('tallas-grid');
+    prod.tallas.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'talla-btn';
+      btn.textContent = t;
+      btn.addEventListener('click', () => {
+        tallasGrid.querySelectorAll('.talla-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        tallaSeleccionada = t;
+        document.getElementById('talla-selected').textContent = t;
+      });
+      tallasGrid.appendChild(btn);
+    });
+
+    // Colores
+    let colorSeleccionado = null;
+    const coloresGrid = document.getElementById('colores-grid');
+    prod.colores.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'color-btn';
+      btn.textContent = c;
+      btn.addEventListener('click', () => {
+        coloresGrid.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        colorSeleccionado = c;
+        document.getElementById('color-selected').textContent = c;
+      });
+      coloresGrid.appendChild(btn);
+    });
+
+    // Cantidad
+    const qtyInput = document.getElementById('qty-input');
+    document.getElementById('qty-minus').addEventListener('click', () => { if (qtyInput.value > 1) qtyInput.value--; });
+    document.getElementById('qty-plus').addEventListener('click', () => { if (qtyInput.value < 10) qtyInput.value++; });
+
+    // Agregar al carrito
+    document.getElementById('add-cart-btn').addEventListener('click', () => {
+      if (!tallaSeleccionada) { mostrarToast('⚠️ Seleccioná una talla primero'); return; }
+      if (!colorSeleccionado) { mostrarToast('⚠️ Seleccioná un color primero'); return; }
+      for (let i = 0; i < parseInt(qtyInput.value); i++) {
+        agregarAlCarrito(prod.id, tallaSeleccionada, colorSeleccionado);
+      }
+      setTimeout(abrirCarrito, 400);
+    });
+
+    // Descripción y tabs
+    document.getElementById('prod-desc').textContent = prod.descripcion;
+    const detalles = prod.detalles;
+    document.getElementById('details-table').innerHTML = Object.entries(detalles).map(([k,v]) => {
+      const labels = { material: 'Material', cuidado: 'Cuidado', origen: 'Origen' };
+      return `<tr><td>${labels[k] || k}</td><td>${v}</td></tr>`;
+    }).join('');
+    document.getElementById('prod-cuidado').textContent = detalles.cuidado;
+
+    // Relacionados
+    const relacionados = productos.filter(p => p.id !== prod.id && (p.categoria === prod.categoria || p.subcategoria === prod.subcategoria)).slice(0,4);
+    document.getElementById('grid-relacionados').innerHTML = relacionados.map(p => renderTarjeta(p)).join('');
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

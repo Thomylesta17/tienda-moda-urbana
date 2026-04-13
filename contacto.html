@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto — Moda Urbana</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .contacto-layout {
+      max-width: 1100px; margin: 0 auto;
+      padding: 4rem 2rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* ── INFO LATERAL ── */
+    .contact-info__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .contact-info__title em { font-style: italic; color: var(--clay); }
+    .contact-info__desc {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-block { margin-bottom: 2rem; }
+    .contact-block__label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      margin-bottom: 0.7rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      text-decoration: none;
+      color: var(--charcoal);
+    }
+    .contact-item:hover {
+      transform: translateX(4px);
+      box-shadow: var(--shadow);
+    }
+    .contact-item__icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-item__icon.ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .contact-item__icon.fb { background: #1877F2; }
+    .contact-item__icon.wa { background: #25D366; }
+    .contact-item__icon.mail { background: var(--clay-pale); }
+    .contact-item__icon.addr { background: var(--sand-dark); }
+    .contact-item__title { font-size: 0.85rem; font-weight: 500; }
+    .contact-item__sub { font-size: 0.75rem; color: var(--gray); }
+
+    /* Horarios */
+    .horarios-table { width: 100%; }
+    .horarios-table tr { border-bottom: 1px solid var(--sand-dark); }
+    .horarios-table td { padding: 0.6rem 0; font-size: 0.83rem; }
+    .horarios-table td:first-child { color: var(--gray); }
+    .horarios-table td:last-child { font-weight: 500; text-align: right; }
+    .horarios-table tr:last-child { border-bottom: none; }
+    .badge-open { color: var(--success); font-size: 0.7rem; font-weight: 600; }
+    .badge-closed { color: var(--gray); font-size: 0.7rem; }
+
+    /* ── FORMULARIO ── */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+    }
+    .form-sub {
+      font-size: 0.83rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--charcoal-soft);
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: var(--sand);
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--clay);
+      background: var(--white);
+    }
+    .form-group textarea { min-height: 120px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem 0;
+      animation: fadeIn 0.4s ease;
+    }
+    .form-success__icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success__title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .form-success__text { font-size: 0.88rem; color: var(--gray); }
+
+    /* ── MAPA PLACEHOLDER ── */
+    .mapa-section {
+      background: var(--charcoal);
+      padding: 4rem 2rem;
+    }
+    .mapa-section__inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .mapa-section__info { color: var(--white); }
+    .mapa-section__title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .mapa-section__title em { font-style: italic; color: var(--clay-light); }
+    .mapa-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--gray-light);
+    }
+    .mapa-item span:first-child { font-size: 1.1rem; }
+    .mapa-placeholder {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 340px;
+      background: var(--charcoal-soft);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .mapa-placeholder img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+    .mapa-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .mapa-pin {
+      font-size: 2.5rem;
+      animation: bounce 1.5s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .mapa-label {
+      background: rgba(245,240,232,0.92);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+    .mapa-btn {
+      background: var(--clay);
+      color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background var(--transition);
+    }
+    .mapa-btn:hover { background: var(--charcoal); }
+
+    /* ── REDES DESTACADAS ── */
+    .redes-section {
+      padding: 4rem 2rem;
+      background: var(--sand-dark);
+      text-align: center;
+    }
+    .redes-section__inner { max-width: 700px; margin: 0 auto; }
+    .redes-grid {
+      display: flex; justify-content: center; gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .red-card {
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+      padding: 2rem 2.5rem;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: var(--charcoal);
+      transition: transform var(--transition), box-shadow var(--transition);
+      min-width: 150px;
+    }
+    .red-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .red-card__icon { font-size: 2.5rem; }
+    .red-card__name { font-weight: 500; font-size: 0.9rem; }
+    .red-card__handle { font-size: 0.78rem; color: var(--clay); }
+    .red-card__follow {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    @media (max-width: 900px) {
+      .contacto-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .mapa-section__inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+      .redes-grid { gap: 1rem; }
+      .red-card { min-width: 120px; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar__brand">
+    <span class="navbar__brand-name">Moda Urbana</span>
+    <span class="navbar__brand-sub">Buenos Aires</span>
+  </a>
+  <ul class="navbar__nav" id="navbar-nav">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <div class="navbar__actions">
+    <button class="navbar__cart-btn" id="cart-btn">🛍️ <span class="cart-count" id="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-panel__header"><h3>Tu carrito</h3><button class="cart-close" id="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-panel__footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total">$ 0</span></div>
+    <button class="btn btn-clay btn-full" onclick="mostrarToast('🚧 Módulo de pago en desarrollo')">Finalizar compra</button>
+    <button class="btn btn-outline btn-full" style="margin-top:0.6rem" onclick="cerrarCarrito()">Seguir comprando</button>
+  </div>
+</aside>
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<div class="page-hero">
+  <p class="page-hero__label">Estamos para ayudarte</p>
+  <h1 class="page-hero__title">Ponete en <em>contacto</em></h1>
+</div>
+
+<div class="contacto-layout">
+
+  <!-- INFO -->
+  <div>
+    <h2 class="contact-info__title">Hablemos sin <em>vueltas</em></h2>
+    <p class="contact-info__desc">Tenés una consulta sobre un producto, un pedido o simplemente querés saber más de nosotros. Estamos siempre disponibles por los canales que más uses.</p>
+
+    <div class="contact-block">
+      <span class="contact-block__label">Redes y mensajería</span>
+      <a href="https://wa.me/5493521443030" target="_blank" class="contact-item">
+        <div class="contact-item__icon wa">💬</div>
+        <div>
+          <div class="contact-item__title">WhatsApp</div>
+          <div class="contact-item__sub">+54 9 3521 443030 · Respuesta rápida</div>
+        </div>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--clay)">→</span>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="contact-item">
+        <div class="contact-item__icon ig" style="color:#fff">📷</div>
+        <div>
+          <div class="contact-item__title">Instagram</div>
+          <div class="contact-item__sub">@modaurbana · DM abiertos</div>
+        </div>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--clay)">→</span>
+      </a>
+      <a href="https://facebook.com" target="_blank" class="contact-item">
+        <div class="contact-item__icon fb" style="color:#fff">👍</div>
+        <div>
+          <div class="contact-item__title">Facebook</div>
+          <div class="contact-item__sub">Moda Urbana Argentina</div>
+        </div>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--clay)">→</span>
+      </a>
+    </div>
+
+    <div class="contact-block">
+      <span class="contact-block__label">Dónde encontrarnos</span>
+      <div class="contact-item" style="cursor:default">
+        <div class="contact-item__icon addr">📍</div>
+        <div>
+          <div class="contact-item__title">Deán Funes, Córdoba</div>
+          <div class="contact-item__sub">Argentina · Envíos a todo el país</div>
+        </div>
+      </div>
+      <div class="contact-item" style="cursor:default">
+        <div class="contact-item__icon mail">📧</div>
+        <div>
+          <div class="contact-item__title">contacto@modaurbana.com.ar</div>
+          <div class="contact-item__sub">Respondemos en menos de 24hs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <span class="contact-block__label">Horario de atención</span>
+      <table class="horarios-table">
+        <tr><td>Lunes a Viernes</td><td>9:00 – 20:00 <span class="badge-open">● Abierto</span></td></tr>
+        <tr><td>Sábado</td><td>9:00 – 18:00 <span class="badge-open">● Abierto</span></td></tr>
+        <tr><td>Domingo</td><td>Solo WhatsApp <span class="badge-closed">⌀</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="contact-form-wrap fade-in">
+    <div id="form-view">
+      <h3 class="form-title">Envianos un mensaje</h3>
+      <p class="form-sub">Completá el formulario y te respondemos a la brevedad.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-nombre">Nombre *</label>
+          <input type="text" id="f-nombre" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label for="f-apellido">Apellido *</label>
+          <input type="text" id="f-apellido" placeholder="Tu apellido">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-email">Email *</label>
+          <input type="email" id="f-email" placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="f-tel">Teléfono</label>
+          <input type="tel" id="f-tel" placeholder="+54 9 ...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="f-asunto">Asunto *</label>
+        <select id="f-asunto">
+          <option value="">Seleccioná un tema</option>
+          <option>Consulta sobre un producto</option>
+          <option>Estado de mi pedido</option>
+          <option>Cambio o devolución</option>
+          <option>Formas de pago</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="f-mensaje">Mensaje *</label>
+        <textarea id="f-mensaje" placeholder="Contanos en qué podemos ayudarte..."></textarea>
+      </div>
+
+      <button class="btn btn-clay btn-full" id="send-form-btn">
+        Enviar mensaje →
+      </button>
+      <p style="font-size:0.72rem;color:var(--gray);margin-top:0.8rem;text-align:center">
+        También podés escribirnos directo por <a href="https://wa.me/5493521443030" target="_blank" style="color:var(--clay);text-decoration:underline">WhatsApp</a>
+      </p>
+    </div>
+
+    <div class="form-success" id="form-success">
+      <div class="form-success__icon">✅</div>
+      <h3 class="form-success__title">¡Mensaje enviado!</h3>
+      <p class="form-success__text">Te respondemos a la brevedad. Mientras tanto, podés explorar nuestro catálogo.</p>
+      <a href="catalogo.html" class="btn btn-clay" style="margin-top:1.5rem">Ver catálogo →</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAPA -->
+<section class="mapa-section">
+  <div class="mapa-section__inner">
+    <div class="mapa-section__info fade-in">
+      <h2 class="mapa-section__title">Nuestra <em>ubicación</em></h2>
+      <div class="mapa-item"><span>📍</span><span>Deán Funes, Córdoba, Argentina</span></div>
+      <div class="mapa-item"><span>📱</span><span>+54 9 3521 443030</span></div>
+      <div class="mapa-item"><span>✉️</span><span>contacto@modaurbana.com.ar</span></div>
+      <div class="mapa-item"><span>🚚</span><span>Envíos a todo el país desde acá</span></div>
+      <a href="https://wa.me/5493521443030" target="_blank" class="btn btn-clay" style="margin-top:1.5rem">
+        💬 Escribirnos por WhatsApp
+      </a>
+    </div>
+    <div class="mapa-placeholder fade-in fade-in-delay-1">
+      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=70" alt="Mapa ilustrativo">
+      <div class="mapa-overlay">
+        <div class="mapa-pin">📍</div>
+        <div class="mapa-label">Deán Funes, Córdoba</div>
+        <a href="https://www.google.com/maps/search/Dean+Funes+Cordoba+Argentina" target="_blank" class="mapa-btn">Ver en Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REDES SOCIALES -->
+<section class="redes-section">
+  <div class="redes-section__inner">
+    <div class="section-header fade-in" style="margin-bottom:0">
+      <span class="section-header__label">Seguinos</span>
+      <h2 class="section-header__title">Encontranos en <em>redes</em></h2>
+      <p class="section-header__desc">Mirá las últimas novedades, looks y ofertas exclusivas en nuestras redes sociales.</p>
+    </div>
+    <div class="redes-grid">
+      <a href="https://instagram.com" target="_blank" class="red-card fade-in">
+        <div class="red-card__icon">📷</div>
+        <div class="red-card__name">Instagram</div>
+        <div class="red-card__handle">@modaurbana</div>
+        <div class="red-card__follow">Seguir →</div>
+      </a>
+      <a href="https://facebook.com" target="_blank" class="red-card fade-in fade-in-delay-1">
+        <div class="red-card__icon">👍</div>
+        <div class="red-card__name">Facebook</div>
+        <div class="red-card__handle">Moda Urbana Argentina</div>
+        <div class="red-card__follow">Me gusta →</div>
+      </a>
+      <a href="https://wa.me/5493521443030" target="_blank" class="red-card fade-in fade-in-delay-2">
+        <div class="red-card__icon">💬</div>
+        <div class="red-card__name">WhatsApp</div>
+        <div class="red-card__handle">+54 9 3521 443030</div>
+        <div class="red-card__follow">Escribirnos →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__grid">
+    <div>
+      <span class="footer__brand-name">Moda Urbana</span>
+      <p class="footer__tagline">Buenos Aires · Est. 2018</p>
+      <p class="footer__desc">Tu tienda de ropa y calzado de confianza.</p>
+    </div>
+    <div>
+      <p class="footer__title">Navegación</p>
+      <ul class="footer__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__title">Redes</p>
+      <div class="footer__socials">
+        <a href="https://instagram.com" target="_blank" class="footer__social-btn">📷</a>
+        <a href="https://facebook.com" target="_blank" class="footer__social-btn">👍</a>
+        <a href="https://wa.me/5493521443030" target="_blank" class="footer__social-btn">💬</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer__title">Contacto</p>
+      <div class="footer__contact-item"><span>📍</span><span>Deán Funes, Córdoba, Argentina</span></div>
+      <div class="footer__contact-item"><span>📱</span><span>+54 9 3521 443030</span></div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 - Todos los derechos reservados.</span>
+    <span>Desarrollado por <strong>Byteon Argentina</strong> · Deán Funes, Córdoba, Argentina · +54 9 3521 443030</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Validación y envío del formulario
+  document.getElementById('send-form-btn').addEventListener('click', () => {
+    const nombre = document.getElementById('f-nombre').value.trim();
+    const apellido = document.getElementById('f-apellido').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const asunto = document.getElementById('f-asunto').value;
+    const mensaje = document.getElementById('f-mensaje').value.trim();
+
+    if (!nombre || !apellido || !email || !asunto || !mensaje) {
+      mostrarToast('⚠️ Completá todos los campos obligatorios');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      mostrarToast('⚠️ Email no válido');
+      return;
+    }
+
+    // Simular envío
+    const btn = document.getElementById('send-form-btn');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 1200);
+  });
+</script>
+</body>
+</html>

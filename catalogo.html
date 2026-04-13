@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — Moda Urbana</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .catalog-layout {
+      max-width: 1300px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2.5rem;
+      padding: 2.5rem 2rem 5rem;
+    }
+
+    /* ── SIDEBAR FILTROS ── */
+    .filters {
+      position: sticky; top: 88px;
+      align-self: start;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+    }
+    .filters__title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .filters__reset {
+      font-size: 0.7rem;
+      color: var(--clay);
+      letter-spacing: 0;
+      text-transform: none;
+      cursor: pointer;
+      padding: 0;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      transition: color var(--transition);
+    }
+    .filters__reset:hover { color: var(--charcoal); }
+
+    .filter-group { margin-bottom: 1.8rem; }
+    .filter-group__title {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+      color: var(--charcoal);
+    }
+    .filter-options { display: flex; flex-direction: column; gap: 0.4rem; }
+    .filter-option {
+      display: flex; align-items: center; gap: 0.6rem;
+      cursor: pointer;
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--radius);
+      transition: background var(--transition);
+    }
+    .filter-option:hover { background: var(--sand); }
+    .filter-option input[type="checkbox"],
+    .filter-option input[type="radio"] {
+      appearance: none;
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--gray-light);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .filter-option input[type="radio"] { border-radius: 50%; }
+    .filter-option input:checked {
+      background: var(--clay);
+      border-color: var(--clay);
+    }
+    .filter-option input:checked::after {
+      content: '✓';
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: #fff; height: 100%;
+    }
+    .filter-option span {
+      font-size: 0.83rem;
+      color: var(--charcoal-soft);
+    }
+    .filter-option .count {
+      margin-left: auto;
+      font-size: 0.7rem;
+      color: var(--gray-light);
+    }
+
+    /* Range precio */
+    .range-wrap { padding: 0.5rem 0; }
+    .range-labels {
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      appearance: none;
+      height: 3px;
+      background: var(--sand-dark);
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px; height: 16px;
+      background: var(--clay);
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid var(--white);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    /* ── TOOLBAR ── */
+    .catalog-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .catalog-count {
+      font-size: 0.83rem;
+      color: var(--gray);
+    }
+    .catalog-count strong { color: var(--charcoal); }
+    .catalog-sort {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .catalog-sort label { font-size: 0.78rem; color: var(--gray); }
+    .catalog-sort select {
+      border: 1.5px solid var(--sand-dark);
+      background: var(--white);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--charcoal);
+      cursor: pointer;
+      outline: none;
+    }
+    .catalog-sort select:focus { border-color: var(--clay); }
+
+    .view-toggles { display: flex; gap: 0.3rem; }
+    .view-btn {
+      width: 32px; height: 32px;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      color: var(--gray);
+      transition: all var(--transition);
+    }
+    .view-btn.active, .view-btn:hover {
+      border-color: var(--clay); color: var(--clay);
+      background: var(--clay-pale);
+    }
+
+    /* ── TAGS ACTIVOS ── */
+    .active-filters {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .filter-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--clay-pale);
+      color: var(--clay);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.73rem;
+      font-weight: 500;
+    }
+    .filter-tag button {
+      font-size: 0.7rem;
+      color: var(--clay);
+      padding: 0;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity var(--transition);
+    }
+    .filter-tag button:hover { opacity: 1; }
+
+    /* ── GRID ── */
+    #catalogo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    #catalogo-grid.list-view {
+      grid-template-columns: 1fr;
+    }
+    #catalogo-grid.list-view .product-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+    }
+    #catalogo-grid.list-view .product-card__img-wrap {
+      aspect-ratio: 1;
+    }
+    #catalogo-grid.list-view .product-card__body {
+      padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem 0;
+      color: var(--gray);
+    }
+    .no-results span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+    /* ── MOBILE FILTER TOGGLE ── */
+    .filter-toggle-btn {
+      display: none;
+      align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--white);
+      color: var(--charcoal);
+      transition: all var(--transition);
+    }
+    .filter-toggle-btn:hover { border-color: var(--clay); color: var(--clay); }
+
+    @media (max-width: 900px) {
+      .catalog-layout { grid-template-columns: 1fr; }
+      .filters {
+        position: fixed; left: -320px; top: 0; bottom: 0; z-index: 150;
+        border-radius: 0; box-shadow: 4px 0 32px rgba(0,0,0,0.15);
+        max-height: 100vh; transition: left 0.35s ease;
+        overflow-y: auto;
+      }
+      .filters.open { left: 0; }
+      .filter-toggle-btn { display: flex; }
+      .filters-overlay {
+        position: fixed; inset: 0; z-index: 149;
+        background: rgba(42,37,33,0.35);
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.35s;
+      }
+      .filters-overlay.visible { opacity: 1; pointer-events: all; }
+    }
+    @media (max-width: 560px) {
+      #catalogo-grid.list-view .product-card { grid-template-columns: 120px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar__brand">
+    <span class="navbar__brand-name">Moda Urbana</span>
+    <span class="navbar__brand-sub">Buenos Aires</span>
+  </a>
+  <ul class="navbar__nav" id="navbar-nav">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <div class="navbar__actions">
+    <button class="navbar__cart-btn" id="cart-btn" title="Ver carrito">
+      🛍️
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-panel__header">
+    <h3>Tu carrito</h3>
+    <button class="cart-close" id="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-panel__footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total">$ 0</span>
+    </div>
+    <button class="btn btn-clay btn-full" onclick="mostrarToast('🚧 Módulo de pago en desarrollo')">Finalizar compra</button>
+    <button class="btn btn-outline btn-full" style="margin-top:0.6rem" onclick="cerrarCarrito()">Seguir comprando</button>
+  </div>
+</aside>
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<div class="page-hero">
+  <p class="page-hero__label">Explorá todo</p>
+  <h1 class="page-hero__title">Nuestro <em>Catálogo</em></h1>
+</div>
+
+<div class="filters-overlay" id="filters-overlay"></div>
+
+<div class="catalog-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="filters" id="filters-panel">
+    <div class="filters__title">
+      Filtros
+      <button class="filters__reset" id="reset-filters">Limpiar todo</button>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__title">Categoría</div>
+      <div class="filter-options">
+        <label class="filter-option">
+          <input type="radio" name="cat" value="" checked> <span>Todo</span>
+        </label>
+        <label class="filter-option">
+          <input type="radio" name="cat" value="ropa"> <span>Ropa</span>
+        </label>
+        <label class="filter-option">
+          <input type="radio" name="cat" value="calzado"> <span>Calzado</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__title">Género</div>
+      <div class="filter-options">
+        <label class="filter-option">
+          <input type="radio" name="sub" value="" checked> <span>Todos</span>
+        </label>
+        <label class="filter-option">
+          <input type="radio" name="sub" value="femenino"> <span>Mujer</span>
+        </label>
+        <label class="filter-option">
+          <input type="radio" name="sub" value="masculino"> <span>Hombre</span>
+        </label>
+        <label class="filter-option">
+          <input type="radio" name="sub" value="unisex"> <span>Unisex</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__title">Precio máximo</div>
+      <div class="range-wrap">
+        <div class="range-labels">
+          <span>$ 0</span>
+          <span id="range-label">$ 110.000</span>
+        </div>
+        <input type="range" id="price-range" min="0" max="110000" step="1000" value="110000">
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__title">Tipo</div>
+      <div class="filter-options">
+        <label class="filter-option">
+          <input type="checkbox" value="sale" class="badge-filter"> <span>⚡ Ofertas</span>
+        </label>
+        <label class="filter-option">
+          <input type="checkbox" value="new" class="badge-filter"> <span>✨ Novedades</span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="catalog-toolbar">
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <button class="filter-toggle-btn" id="filter-toggle-btn">
+          <span>⚙</span> Filtros
+        </button>
+        <p class="catalog-count">Mostrando <strong id="result-count">0</strong> productos</p>
+      </div>
+      <div class="catalog-sort">
+        <label for="sort-select">Ordenar:</label>
+        <select id="sort-select">
+          <option value="relevance">Relevancia</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="rating">Mejor valorados</option>
+          <option value="newest">Más nuevos</option>
+        </select>
+        <div class="view-toggles">
+          <button class="view-btn active" id="grid-view-btn" title="Vista cuadrícula">▦</button>
+          <button class="view-btn" id="list-view-btn" title="Vista lista">≡</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="active-filters" id="active-filters"></div>
+
+    <div id="catalogo-grid"></div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__grid">
+    <div>
+      <span class="footer__brand-name">Moda Urbana</span>
+      <p class="footer__tagline">Buenos Aires · Est. 2018</p>
+      <p class="footer__desc">Tu tienda de ropa y calzado de confianza.</p>
+    </div>
+    <div>
+      <p class="footer__title">Navegación</p>
+      <ul class="footer__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__title">Redes</p>
+      <div class="footer__socials">
+        <a href="https://instagram.com" target="_blank" class="footer__social-btn">📷</a>
+        <a href="https://facebook.com" target="_blank" class="footer__social-btn">👍</a>
+        <a href="https://wa.me/5493521443030" target="_blank" class="footer__social-btn">💬</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer__title">Contacto</p>
+      <div class="footer__contact-item"><span>📍</span><span>Deán Funes, Córdoba</span></div>
+      <div class="footer__contact-item"><span>📱</span><span>+54 9 3521 443030</span></div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 - Todos los derechos reservados.</span>
+    <span>Desarrollado por <strong>Byteon Argentina</strong> · Deán Funes, Córdoba, Argentina · +54 9 3521 443030</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // ── ESTADO DE FILTROS ──
+  const state = {
+    cat: '', sub: '', maxPrice: 110000,
+    badges: [], sort: 'relevance'
+  };
+
+  // Leer URL params
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('cat')) state.cat = urlParams.get('cat');
+  if (urlParams.get('sub')) state.sub = urlParams.get('sub');
+  if (urlParams.get('badge')) state.badges = [urlParams.get('badge')];
+
+  // ── FILTRAR Y RENDERIZAR ──
+  function filtrar() {
+    let result = [...productos];
+
+    if (state.cat) result = result.filter(p => p.categoria === state.cat);
+    if (state.sub) result = result.filter(p => p.subcategoria === state.sub);
+    if (state.badges.length) result = result.filter(p => state.badges.includes(p.badge));
+    result = result.filter(p => p.precio <= state.maxPrice);
+
+    // Ordenar
+    switch (state.sort) {
+      case 'price-asc': result.sort((a,b) => a.precio - b.precio); break;
+      case 'price-desc': result.sort((a,b) => b.precio - a.precio); break;
+      case 'rating': result.sort((a,b) => b.rating - a.rating); break;
+      case 'newest': result.sort((a,b) => (b.nuevo ? 1 : 0) - (a.nuevo ? 1 : 0)); break;
+    }
+
+    const grid = document.getElementById('catalogo-grid');
+    document.getElementById('result-count').textContent = result.length;
+
+    if (result.length === 0) {
+      grid.innerHTML = `<div class="no-results"><span>🔍</span>No hay productos con esos filtros.<br><a href="catalogo.html" style="color:var(--clay)">Limpiar filtros</a></div>`;
+      return;
+    }
+
+    grid.innerHTML = result.map(p => renderTarjeta(p)).join('');
+    renderActiveFilters();
+  }
+
+  function renderActiveFilters() {
+    const wrap = document.getElementById('active-filters');
+    const tags = [];
+    const labels = { ropa: 'Ropa', calzado: 'Calzado', femenino: 'Mujer', masculino: 'Hombre', unisex: 'Unisex', sale: '⚡ Oferta', new: '✨ Novedad' };
+    if (state.cat) tags.push({ key: 'cat', label: labels[state.cat] });
+    if (state.sub) tags.push({ key: 'sub', label: labels[state.sub] });
+    state.badges.forEach(b => tags.push({ key: 'badge-' + b, label: labels[b] }));
+    if (state.maxPrice < 110000) tags.push({ key: 'price', label: 'Hasta ' + formatPrecio(state.maxPrice) });
+    wrap.innerHTML = tags.map(t => `<span class="filter-tag">${t.label} <button onclick="removeFilter('${t.key}')">✕</button></span>`).join('');
+  }
+
+  function removeFilter(key) {
+    if (key === 'cat') { state.cat = ''; setRadio('cat', ''); }
+    else if (key === 'sub') { state.sub = ''; setRadio('sub', ''); }
+    else if (key === 'price') { state.maxPrice = 110000; document.getElementById('price-range').value = 110000; updateRangeLabel(); }
+    else if (key.startsWith('badge-')) {
+      const b = key.replace('badge-','');
+      state.badges = state.badges.filter(x => x !== b);
+      document.querySelectorAll('.badge-filter').forEach(cb => { if (cb.value === b) cb.checked = false; });
+    }
+    filtrar();
+  }
+
+  function setRadio(name, value) {
+    document.querySelectorAll(`[name="${name}"]`).forEach(r => r.checked = r.value === value);
+  }
+
+  function updateRangeLabel() {
+    document.getElementById('range-label').textContent = formatPrecio(parseInt(document.getElementById('price-range').value));
+  }
+
+  // ── EVENTOS FILTROS ──
+  document.querySelectorAll('[name="cat"]').forEach(r => r.addEventListener('change', () => { state.cat = r.value; filtrar(); }));
+  document.querySelectorAll('[name="sub"]').forEach(r => r.addEventListener('change', () => { state.sub = r.value; filtrar(); }));
+  document.getElementById('price-range').addEventListener('input', function() {
+    state.maxPrice = parseInt(this.value);
+    updateRangeLabel();
+    filtrar();
+  });
+  document.querySelectorAll('.badge-filter').forEach(cb => cb.addEventListener('change', function() {
+    if (this.checked) { if (!state.badges.includes(this.value)) state.badges.push(this.value); }
+    else state.badges = state.badges.filter(b => b !== this.value);
+    filtrar();
+  }));
+  document.getElementById('sort-select').addEventListener('change', function() { state.sort = this.value; filtrar(); });
+  document.getElementById('reset-filters').addEventListener('click', () => {
+    state.cat = ''; state.sub = ''; state.maxPrice = 110000; state.badges = []; state.sort = 'relevance';
+    setRadio('cat',''); setRadio('sub','');
+    document.getElementById('price-range').value = 110000;
+    document.getElementById('sort-select').value = 'relevance';
+    document.querySelectorAll('.badge-filter').forEach(cb => cb.checked = false);
+    updateRangeLabel(); filtrar();
+  });
+
+  // ── VISTA GRID/LIST ──
+  document.getElementById('grid-view-btn').addEventListener('click', () => {
+    document.getElementById('catalogo-grid').classList.remove('list-view');
+    document.getElementById('grid-view-btn').classList.add('active');
+    document.getElementById('list-view-btn').classList.remove('active');
+  });
+  document.getElementById('list-view-btn').addEventListener('click', () => {
+    document.getElementById('catalogo-grid').classList.add('list-view');
+    document.getElementById('list-view-btn').classList.add('active');
+    document.getElementById('grid-view-btn').classList.remove('active');
+  });
+
+  // ── FILTRO MOBILE ──
+  document.getElementById('filter-toggle-btn').addEventListener('click', () => {
+    document.getElementById('filters-panel').classList.add('open');
+    document.getElementById('filters-overlay').classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('filters-overlay').addEventListener('click', () => {
+    document.getElementById('filters-panel').classList.remove('open');
+    document.getElementById('filters-overlay').classList.remove('visible');
+    document.body.style.overflow = '';
+  });
+
+  // ── SYNC URL PARAMS → UI ──
+  if (state.cat) setRadio('cat', state.cat);
+  if (state.sub) setRadio('sub', state.sub);
+  if (state.badges.length) {
+    document.querySelectorAll('.badge-filter').forEach(cb => {
+      if (state.badges.includes(cb.value)) cb.checked = true;
+    });
+  }
+
+  // Inicial
+  updateRangeLabel();
+  filtrar();
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros — Moda Urbana</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* ── HISTORIA ── */
+    .historia {
+      max-width: 1100px; margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .historia__img-wrap {
+      position: relative;
+    }
+    .historia__img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .historia__img img { width: 100%; height: 100%; object-fit: cover; }
+    .historia__img-deco {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      width: 180px; height: 180px;
+      background: var(--clay-pale);
+      border-radius: var(--radius-lg);
+      z-index: -1;
+    }
+    .historia__year-badge {
+      position: absolute;
+      top: 1.5rem; left: -1.5rem;
+      background: var(--clay);
+      color: var(--white);
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+    .historia__year-badge .year {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1;
+    }
+    .historia__year-badge .year-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .historia__eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .historia__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .historia__title em { font-style: italic; color: var(--clay); }
+    .historia__text {
+      font-size: 0.9rem;
+      color: var(--charcoal-soft);
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+
+    /* ── NÚMEROS ── */
+    .numeros { background: var(--charcoal); padding: 4rem 2rem; }
+    .numeros__inner {
+      max-width: 1000px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .numero__val {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--clay-light);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .numero__label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+    }
+
+    /* ── VALORES ── */
+    .valores { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .valores__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .valor-card {
+      padding: 2.5rem 2rem;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border-top: 3px solid var(--clay);
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .valor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .valor-card__icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .valor-card__title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+    .valor-card__text { font-size: 0.85rem; color: var(--gray); line-height: 1.8; }
+
+    /* ── SEGUNDA HISTORIA ── */
+    .historia-2 {
+      background: var(--white);
+      padding: 5rem 2rem;
+    }
+    .historia-2__inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .historia-2__img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 5/4;
+    }
+    .historia-2__img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── GARANTÍA ── */
+    .garantia {
+      background: var(--clay-pale);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .garantia__inner { max-width: 700px; margin: 0 auto; }
+    .garantia__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .garantia__title em { font-style: italic; color: var(--clay); }
+    .garantia__text { font-size: 0.9rem; color: var(--charcoal-soft); line-height: 1.8; margin-bottom: 2rem; }
+
+    @media (max-width: 900px) {
+      .historia { grid-template-columns: 1fr; gap: 3rem; }
+      .historia__img-deco { display: none; }
+      .historia__year-badge { left: 1rem; }
+      .numeros__inner { grid-template-columns: 2fr 2fr; }
+      .valores__grid { grid-template-columns: 1fr; }
+      .historia-2__inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 560px) {
+      .numeros__inner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar__brand">
+    <span class="navbar__brand-name">Moda Urbana</span>
+    <span class="navbar__brand-sub">Buenos Aires</span>
+  </a>
+  <ul class="navbar__nav" id="navbar-nav">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="nosotros.html">Nosotros</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <div class="navbar__actions">
+    <button class="navbar__cart-btn" id="cart-btn">🛍️ <span class="cart-count" id="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-panel__header"><h3>Tu carrito</h3><button class="cart-close" id="cart-close">✕</button></div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-panel__footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total">$ 0</span></div>
+    <button class="btn btn-clay btn-full" onclick="mostrarToast('🚧 Módulo de pago en desarrollo')">Finalizar compra</button>
+    <button class="btn btn-outline btn-full" style="margin-top:0.6rem" onclick="cerrarCarrito()">Seguir comprando</button>
+  </div>
+</aside>
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<div class="page-hero">
+  <p class="page-hero__label">Quiénes somos</p>
+  <h1 class="page-hero__title">Nuestra <em>historia</em></h1>
+</div>
+
+<!-- HISTORIA -->
+<section class="historia">
+  <div class="historia__img-wrap fade-in">
+    <div class="historia__img">
+      <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=700&q=80" alt="Tienda Moda Urbana" loading="lazy">
+    </div>
+    <div class="historia__img-deco"></div>
+    <div class="historia__year-badge">
+      <span class="year">2018</span>
+      <span class="year-label">Fundación</span>
+    </div>
+  </div>
+  <div class="fade-in fade-in-delay-1">
+    <p class="historia__eyebrow">Nuestra historia</p>
+    <h2 class="historia__title">Nació de una <em>pasión</em> por la moda accesible</h2>
+    <p class="historia__text">
+      Moda Urbana comenzó en 2018 como un proyecto pequeño con una idea simple pero poderosa: que vestirse bien no debería ser un privilegio de pocos. Comenzamos con un local en el microcentro de Córdoba y mucho entusiasmo.
+    </p>
+    <p class="historia__text">
+      Con el tiempo, fuimos creciendo gracias a la confianza de nuestros clientes y a un equipo que cree genuinamente en lo que hace. Hoy contamos con una tienda online que llega a todo el país y seguimos con la misma filosofía del primer día.
+    </p>
+    <a href="catalogo.html" class="btn btn-clay" style="margin-top:0.5rem">Explorar colección</a>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="numeros">
+  <div class="numeros__inner">
+    <div class="fade-in">
+      <div class="numero__val">+2.500</div>
+      <div class="numero__label">Clientes satisfechos</div>
+    </div>
+    <div class="fade-in fade-in-delay-1">
+      <div class="numero__val">+500</div>
+      <div class="numero__label">Productos disponibles</div>
+    </div>
+    <div class="fade-in fade-in-delay-2">
+      <div class="numero__val">7</div>
+      <div class="numero__label">Años de experiencia</div>
+    </div>
+    <div class="fade-in fade-in-delay-3">
+      <div class="numero__val">4.8★</div>
+      <div class="numero__label">Valoración promedio</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="valores">
+  <div class="section-header fade-in">
+    <span class="section-header__label">Lo que nos mueve</span>
+    <h2 class="section-header__title">Nuestros <em>valores</em></h2>
+  </div>
+  <div class="valores__grid">
+    <div class="valor-card fade-in">
+      <div class="valor-card__icon">🏆</div>
+      <h3 class="valor-card__title">Calidad real</h3>
+      <p class="valor-card__text">Cada prenda y calzado pasa por una revisión de calidad antes de llegar a tus manos. No vendemos lo que no pondríamos nosotros mismos.</p>
+    </div>
+    <div class="valor-card fade-in fade-in-delay-1">
+      <div class="valor-card__icon">💬</div>
+      <h3 class="valor-card__title">Atención humana</h3>
+      <p class="valor-card__text">Creemos en el trato cercano. Nuestro equipo está disponible para asesorarte antes, durante y después de tu compra. No sos un número.</p>
+    </div>
+    <div class="valor-card fade-in fade-in-delay-2">
+      <div class="valor-card__icon">🌿</div>
+      <h3 class="valor-card__title">Responsabilidad</h3>
+      <p class="valor-card__text">Trabajamos con proveedores nacionales y seleccionamos materiales que cuiden al planeta tanto como a las personas que los usan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEGUNDA HISTORIA -->
+<div class="historia-2">
+  <div class="historia-2__inner">
+    <div class="fade-in">
+      <p class="historia__eyebrow">Nuestro compromiso</p>
+      <h2 class="historia__title">Compramos <em>local</em>, apostamos por Argentina</h2>
+      <p class="historia__text">
+        Más del 80% de nuestra ropa es de fabricación nacional. Trabajamos con talleres locales, diseñadores independientes y marcas emergentes de Córdoba y Buenos Aires.
+      </p>
+      <p class="historia__text">
+        Cada compra que hacés en Moda Urbana es también un apoyo a la industria textil argentina. Eso nos enorgullece enormemente.
+      </p>
+      <a href="contacto.html" class="btn btn-outline" style="margin-top:0.5rem">Hablemos →</a>
+    </div>
+    <div class="historia-2__img fade-in fade-in-delay-1">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&q=80" alt="Producción nacional" loading="lazy">
+    </div>
+  </div>
+</div>
+
+<!-- GARANTÍA -->
+<section class="garantia">
+  <div class="garantia__inner fade-in">
+    <h2 class="garantia__title">Tu satisfacción es nuestra <em>prioridad</em></h2>
+    <p class="garantia__text">
+      Si no estás conforme con tu compra, te damos 30 días para cambiar o devolver sin costo. Sin preguntas, sin vueltas. Porque confiamos en lo que vendemos y confiamos en vos.
+    </p>
+    <a href="catalogo.html" class="btn btn-clay">Ver productos</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__grid">
+    <div>
+      <span class="footer__brand-name">Moda Urbana</span>
+      <p class="footer__tagline">Buenos Aires · Est. 2018</p>
+      <p class="footer__desc">Tu tienda de ropa y calzado de confianza.</p>
+    </div>
+    <div>
+      <p class="footer__title">Navegación</p>
+      <ul class="footer__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__title">Redes</p>
+      <div class="footer__socials">
+        <a href="https://instagram.com" target="_blank" class="footer__social-btn">📷</a>
+        <a href="https://facebook.com" target="_blank" class="footer__social-btn">👍</a>
+        <a href="https://wa.me/5493521443030" target="_blank" class="footer__social-btn">💬</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer__title">Contacto</p>
+      <div class="footer__contact-item"><span>📍</span><span>Deán Funes, Córdoba</span></div>
+      <div class="footer__contact-item"><span>📱</span><span>+54 9 3521 443030</span></div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 - Todos los derechos reservados.</span>
+    <span>Desarrollado por <strong>Byteon Argentina</strong> · Deán Funes, Córdoba, Argentina · +54 9 3521 443030</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
